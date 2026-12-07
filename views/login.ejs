@@ -1,0 +1,25 @@
+
+<head>
+    <link href= "loginstyle.css" rel="stylesheet"/>
+</head>
+<body>
+    <h1>Smartconnect Proxy Interface </h1>
+
+    <p>Log in with your PSI ID and Password</p>
+
+    <% if (messages.error){ %>
+     <%= messages.error %>
+    <% } %>
+
+
+    <form action="/login" method="POST">
+        <div class="form">
+            <div class="namelabel"><label for="name" >ID:</label></div>
+            <div class="nameinput"><input type="text" id="name" name="name" required></div>
+            <div class="passwordlabel"><label for="password">Password:</label></div>
+            <div class="passwordinput"><input type="password" id="password" name="password" required></div>
+            <div class="logocontainer"><img src='logo.jpg' class="logo"/></div>
+        </div>
+        <button type="submit">Login</button>
+    </form>
+</body>

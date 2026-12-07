@@ -1,0 +1,31 @@
+{
+  "name": "proxywebinterface",
+  "version": "1.0.0",
+  "description": "Interface for the squid prox on smartproxy01",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "devStart": "nodemon server.js"
+  },
+  "author": "Meichtry",
+  "license": "ISC",
+  "dependencies": {
+    "all": "0.0.0",
+    "ejs": "^3.1.3",
+    "event-stream": "^4.0.1",
+    "express": "^4.17.1",
+    "express-flash": "0.0.2",
+    "express-session": "^1.17.1",
+    "fs": "0.0.1-security",
+    "nan": "^2.14.1",
+    "negotiate": "^1.0.1",
+    "node-gyp": "^7.1.2",
+    "passport": "^0.4.1",
+    "passport-local": "^1.0.0",
+    "winston": "^3.3.3"
+  },
+  "devDependencies": {
+    "dotenv": "^8.2.0",
+    "nodemon": "^2.0.4"
+  }
+}

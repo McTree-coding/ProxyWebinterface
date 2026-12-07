@@ -1,0 +1,41 @@
+
+.form {
+    display: grid;
+    grid-template-columns: 80px 220px auto;
+    grid-gap: 10px;
+}
+
+.namelabel {
+    grid-column: 1/2;
+    grid-row: 1/2;
+}
+
+.nameinput {
+    grid-column: 2/3;
+    grid-row: 1/2;
+}
+
+.passwordlabel {
+    grid-column: 1/2;
+    grid-row: 2/3;
+}
+
+.passwordinput {
+    grid-column: 2/3;
+    grid-row: 2/3;
+}
+
+.logocontainer {
+    grid-column: 3;
+    grid-row: 1/4;
+    
+}
+
+.logo{
+    max-width: 10%;
+}
+
+body {
+    padding-top: 2%;
+    padding-left: 2%;
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <link href= "mainpagestyle.css" rel="stylesheet"/>
+</head>
+
+<body>
+  <h2>Smartconnect Proxy Interface</h2>
+
+  <div class="led-box">
+    
+    <% if( serverstate.trim() != "active") {%>
+      <div class="led-red" id="ledred"></div>
+    <% } else { %>
+      <div class="led-green" id="ledgreen"></div>
+    <% } %>   
+    <div class="serverstate" id="serverstate">The Proxy is <%= serverstate %></div>
+  </div>
+  <form action="" method="post">
+    <!-- <button name="foo1" value="Start Proxy" formaction="/startProxy">Start Proxy</button>-->
+    
+
+    <p>Type in your desired duration [min] for the proxy to be open:</p>
+    <p><input type="number" name="proxyTime" required min=1 id="timerInput"><button name="foo3" id="timerButton" value="Timed Proxy" formaction="/timeProxy">Start Proxy</button></p>
+    <p id='squidtime'><%= squidEndTimeClean %> </p>
+    <button name="foo2" value="Stop Proxy" formaction="/stopProxy" formnovalidate>Stop Proxy</button> 
+    <p class="timer"> The Proxy is open for another <span id="timer"></span></p>
+  </form>
+
+  <p class='infotext'>Please be sure to check your Mails if there are any Requests incoming and validate them on the Axeda Policy Server</p>
+
+  <h2>Proxy Access Logs</h2>
+
+  <div class="logs" id="squidlogs">
+    
+     <p>
+      <% if(typeof squidlogfile == 'object'){
+        squidlogfile.forEach(log => { %>
+          <%- log %> 
+        <% });
+        }else{ %>
+        <%- squidlogfile %>
+      <% } %>
+      </p>
+  </div>
+
+  <h2>Interface Logs</h2>
+  
+  <div class="logs" id="logs">
+    <p> <%- logfile %>  </p>
+  </div>
+
+  <input type="hidden" id="squidEndTime" value="<%=squidEndTime%>">
+
+  <script>
+
+    var squidEndTime = document.querySelector('#squidEndTime').value
+    var startFlag = (document.querySelector('#serverstate').textContent.replace('\n','') == "The Proxy is active");
+    console.log(startFlag)
+    console.log(document.querySelector('#serverstate').textContent)
+    var div = document.getElementById("squidlogs");
+    div.scrollTop = div.scrollHeight;
+    var div = document.getElementById("logs");
+    div.scrollTop = div.scrollHeight;
+
+    window.onload = function () {
+      var display = document.querySelector('#timer'),
+          timer = new CountDownTimer(squidEndTime),
+          timeObj = CountDownTimer.parse(5);
+      //console.log(display);
+      format(timeObj.hours, timeObj.minutes, timeObj.seconds);
+      console.log(timeObj.hours, timeObj.minutes, timeObj.seconds)
+      timer.onTick(format)
+
+      timer.start()
+
+    function format(hours, minutes, seconds) {
+        //console.log(display)
+        hours = hours < 10 ? "0" + hours : hours;
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+        display.textContent = hours +'h '+ minutes + 'm ' + seconds + 's ';
+    }
+
+    }
+
+    function CountDownTimer(duration, granularity){
+      this.duration = (duration - Date.now())/1000;
+      this.granularity = granularity || 1000;
+      this.tickFtns= [];
+      this.running = false;
+    }
+
+    CountDownTimer.prototype.start = function(){
+      if(this.running){
+        return;
+      }
+      this.running = true;
+      var start = Date.now(),
+      that = this,
+      diff, obj;
+
+      (function timer(){
+        diff = that.duration - (((Date.now()-start)/1000)|0);
+        if(diff > 0){
+          setTimeout(timer, that.granularity);
+
+        }else{
+          diff=0;
+          if(startFlag){
+            location.reload();
+          }
+          that.running = false;
+          console.log('timer done!')
+        }
+        obj = CountDownTimer.parse(diff)
+        that.tickFtns.forEach(function(ftn){
+          ftn.call(this,obj.hours, obj.minutes, obj.seconds);
+        }, that);
+      }());
+    };
+
+    CountDownTimer.prototype.onTick = function(ftn) {
+      if(typeof ftn === 'function') {
+        this.tickFtns.push(ftn);        
+      }
+      return this;    
+    };
+
+    CountDownTimer.prototype.expired = function (ftn) {
+      return !this.running;
+    }
+
+    CountDownTimer.parse = function (seconds) {
+      return{
+        'hours': (seconds / 3600) | 0,
+        'minutes': ((seconds%3600)/60) | 0,
+        'seconds': ((seconds%3600)%60) | 0
+      };
+    };
+
+    
+  </script>
+  
+</body>
+</html>
