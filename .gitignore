@@ -1,0 +1,14 @@
+# node
+node_modules/
+npm-debug.log*
+
+# runtime artifacts
+app.log
+error.log
+users.conf
+
+# secrets / certificates (mount them into the container instead)
+*.pem
+
+# container runtime
+*.tar

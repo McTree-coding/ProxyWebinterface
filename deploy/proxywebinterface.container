@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------------------
+# Quadlet unit for systemd-managed Podman deployment on RHEL 9 (>= 9.4).
+#
+# Install:
+#   sudo podman build -t localhost/proxywebinterface:latest /opt/proxywebinterface
+#   sudo cp deploy/proxywebinterface.container /etc/containers/systemd/
+#   sudo systemctl daemon-reload
+#   sudo systemctl start proxywebinterface.service
+#
+# Podman builds/pulls the image automatically if it is missing and keeps the
+# container running across reboots via systemd.
+# ---------------------------------------------------------------------------
+[Unit]
+Description=Smartconnect Proxy Web Interface
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+Image=localhost/proxywebinterface:latest
+ContainerName=proxywebinterface
+
+# Control the squid service of the host system
+PodmanArgs=--privileged
+Volume=/run/systemd/private:/run/systemd/private
+
+# Read the squid access log of the host system
+Volume=/var/log/squid:/var/log/squid:ro
+
+# Configuration, logs and TLS material
+Volume=/etc/proxywebinterface/users.conf:/config/users.conf:ro,Z
+Volume=/var/lib/proxywebinterface:/data/logs:Z
+Volume=/etc/pki/tls/private/cptvirt-linux50.psi.ch.crt.pem:/certs/cert.pem:ro,Z
+Volume=/etc/pki/tls/private/smartproxy01.key:/certs/key.pem:ro,Z
+
+Environment=TLS_ENABLED=true
+Environment=HOST_PORT=8443
+PublishPort=8443:8080
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target default.target

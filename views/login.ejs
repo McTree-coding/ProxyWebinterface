@@ -1,25 +1,39 @@
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <link href= "loginstyle.css" rel="stylesheet"/>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Login &middot; Smartconnect Proxy Interface</title>
+  <link href="style.css" rel="stylesheet"/>
 </head>
-<body>
-    <h1>Smartconnect Proxy Interface </h1>
+<body class="auth">
 
-    <p>Log in with your PSI ID and Password</p>
+  <div class="auth-card">
+    <div class="auth-icon">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <polyline points="9 12 11 14 15 10"/>
+      </svg>
+    </div>
+    <h1 class="auth-title">Smartconnect Proxy Interface</h1>
+    <p class="auth-sub">Log in with your PSI ID and password</p>
 
-    <% if (messages.error){ %>
-     <%= messages.error %>
+    <% if (messages.error) { %>
+      <div class="alert alert-error"><%= messages.error %></div>
     <% } %>
 
-
-    <form action="/login" method="POST">
-        <div class="form">
-            <div class="namelabel"><label for="name" >ID:</label></div>
-            <div class="nameinput"><input type="text" id="name" name="name" required></div>
-            <div class="passwordlabel"><label for="password">Password:</label></div>
-            <div class="passwordinput"><input type="password" id="password" name="password" required></div>
-            <div class="logocontainer"><img src='logo.jpg' class="logo"/></div>
-        </div>
-        <button type="submit">Login</button>
+    <form action="/login" method="POST" class="auth-form">
+      <div class="field">
+        <label for="name">PSI ID</label>
+        <input type="text" id="name" name="name" required autocomplete="username" autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Login</button>
     </form>
+  </div>
+
 </body>
+</html>
