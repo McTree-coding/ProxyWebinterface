@@ -1,0 +1,13 @@
+.git
+.gitignore
+node_modules
+app.log
+error.log
+users.conf
+cert.pem
+key.pem
+*.md
+Containerfile
+.containerignore
+podman-run.sh
+deploy
